@@ -24,6 +24,8 @@ def validate(line):
         raise ValueError("entry must be 1-120 characters")
     if not line.strip():
         raise ValueError("entry must not be only whitespace")
+    if not line.isascii():
+        raise ValueError("entry must stay plain ASCII for every judge")
     # Keep the two anchors that make the joke work: an HR ritual and
     # the developer action that triggers it.
     if "parental leave" not in line:
